@@ -14,7 +14,12 @@
       let
         pkgs = import nixpkgs {
           inherit system;
-          config.allowUnfree = true;
+          config = {
+            allowUnfree = true;
+            problems.handlers = {
+              "gtk+".broken = "ignore"; # TODO submit a ticket to migrate crash reporter to a newer GTK
+            };
+          };
         };
       in
       {
